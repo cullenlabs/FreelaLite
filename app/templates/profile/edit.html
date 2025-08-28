@@ -1,0 +1,18 @@
+
+{% extends "base.html" %}
+{% block title %}Editar perfil{% endblock %}
+{% block content %}
+<div class="max-w-2xl mx-auto bg-white rounded-xl p-6 border">
+  <h1 class="text-xl font-semibold mb-4">Editar perfil</h1>
+  <form method="post" class="grid gap-3">
+    <input name="title" value="{{ profile.title or '' }}" placeholder="Título (ex.: Desenvolvedor Python)" class="border rounded-xl px-3 py-2">
+    <textarea name="bio" rows="6" placeholder="Bio" class="border rounded-xl px-3 py-2">{{ profile.bio or '' }}</textarea>
+    <input name="hourly_rate" value="{{ profile.hourly_rate or '' }}" placeholder="Taxa/hora" class="border rounded-xl px-3 py-2">
+    <input name="location" value="{{ profile.location or '' }}" placeholder="Localização" class="border rounded-xl px-3 py-2">
+    <input name="website" value="{{ profile.website or '' }}" placeholder="Website" class="border rounded-xl px-3 py-2">
+    <input name="github" value="{{ profile.github or '' }}" placeholder="GitHub" class="border rounded-xl px-3 py-2">
+    <input name="linkedin" value="{{ profile.linkedin or '' }}" placeholder="LinkedIn" class="border rounded-xl px-3 py-2">
+    <button class="bg-indigo-600 text-white rounded-xl px-4 py-2">Salvar</button>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,44 @@
+
+{% extends "base.html" %}
+{% block title %}Perfil — {{ user.name }}{% endblock %}
+{% block content %}
+<div class="grid md:grid-cols-3 gap-6">
+  <div class="md:col-span-2 bg-white rounded-xl p-6 border">
+    <div class="flex justify-between items-center">
+      <div>
+        <h1 class="text-2xl font-bold">{{ user.name }}</h1>
+        <div class="text-gray-600">{{ user.profile.title or '' }}</div>
+      </div>
+      {% if current_user.is_authenticated and current_user.id == user.id %}
+        <a href="{{ url_for('profile.edit') }}" class="text-sm bg-gray-900 text-white px-3 py-2 rounded-xl">Editar perfil</a>
+      {% endif %}
+    </div>
+    <p class="mt-4 whitespace-pre-line">{{ user.profile.bio }}</p>
+    <div class="mt-4 grid grid-cols-2 gap-4 text-sm">
+      {% if user.profile.location %}<div><span class="text-gray-500">Local:</span> {{ user.profile.location }}</div>{% endif %}
+      {% if user.profile.hourly_rate %}<div><span class="text-gray-500">Taxa/hora:</span> ${{ user.profile.hourly_rate }}</div>{% endif %}
+      {% if user.profile.github %}<div><a class="text-indigo-600" href="{{ user.profile.github }}" target="_blank">GitHub</a></div>{% endif %}
+      {% if user.profile.website %}<div><a class="text-indigo-600" href="{{ user.profile.website }}" target="_blank">Website</a></div>{% endif %}
+      {% if user.profile.linkedin %}<div><a class="text-indigo-600" href="{{ user.profile.linkedin }}" target="_blank">LinkedIn</a></div>{% endif %}
+    </div>
+
+    <h2 class="mt-8 mb-2 font-semibold">Avaliações</h2>
+    <div class="space-y-3">
+      {% for r in user.reviews_received %}
+        <div class="border rounded-xl p-4 bg-white">
+          <div class="text-sm text-gray-600">{{ r.author.name }} • {{ r.created_at.strftime('%d/%m/%Y') }}</div>
+          <div class="font-medium">Nota: {{ r.rating }}/5</div>
+          <p>{{ r.text }}</p>
+        </div>
+      {% else %}
+        <div class="text-gray-500 text-sm">Sem avaliações ainda.</div>
+      {% endfor %}
+    </div>
+  </div>
+  <aside class="space-y-4">
+    {% if current_user.is_authenticated and current_user.role == 'client' and current_user.id != user.id %}
+      <a href="{{ url_for('projects.create') }}" class="block bg-indigo-600 text-white text-center py-2 rounded-xl">Publicar projeto</a>
+    {% endif %}
+  </aside>
+</div>
+{% endblock %}

@@ -1,0 +1,16 @@
+
+{% extends "base.html" %}
+{% block title %}Inbox{% endblock %}
+{% block content %}
+<h1 class="text-2xl font-bold mb-4">Mensagens</h1>
+<div class="grid gap-3">
+  {% for m in messages %}
+    <a href="{{ url_for('messages.thread', project_id=m.project_id, other_id=(m.sender_id if m.sender_id != current_user.id else m.recipient_id)) }}" class="block bg-white rounded-xl p-4 border">
+      <div class="text-sm text-gray-600">Projeto #{{ m.project_id }} • {{ m.created_at.strftime('%d/%m/%Y %H:%M') }}</div>
+      <div class="line-clamp-1">{{ m.body }}</div>
+    </a>
+  {% else %}
+    <div class="text-gray-500">Nenhuma mensagem.</div>
+  {% endfor %}
+</div>
+{% endblock %}
